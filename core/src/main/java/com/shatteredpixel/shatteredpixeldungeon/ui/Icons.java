@@ -136,28 +136,14 @@ public enum Icons {
 	CUBE_CODE,
 	PURIGRO,
 	ARCNOR,
-	ALASTAIR,
-
-	/***********************
-	 * Any icons added after this point use Assets.Custom.CUSTOM_ICONS, instead of Assets.Interface.ICONS
-	 * This makes it easier for other devs to add new icons to Shattered without having to mess with
-	 * the base icons file, and manage changes to it from upstream
-	 ***********************/
-
-	;
+	ALASTAIR;
 
 	public Image get() {
 		return get( this );
 	}
 	
 	public static Image get( Icons type ) {
-		Image icon;
-		if (type.ordinal() <= ALASTAIR.ordinal()){
-			icon = new Image(Assets.Interfaces.ICONS);
-		} else {
-			icon = new Image(Assets.Custom.ICONS_CUSTOM);
-		}
-
+		Image icon = new Image( Assets.Interfaces.ICONS );
 		switch (type) {
 
 			case ENTER:
@@ -473,8 +459,7 @@ public enum Icons {
 			return 0;
 		}
 	}
-
-	//not actually icons, uses item sprites
+	
 	public static Image get( HeroClass cl ) {
 		switch (cl) {
 			case WARRIOR:
@@ -493,6 +478,8 @@ public enum Icons {
 			case DUELIST:
 				return new ItemSprite(ItemSpriteSheet.RAPIER);
 			case CLERIC:
+				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
+			case TIMETRAVELER:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
 			default:
 				return null;

@@ -46,7 +46,7 @@ public class WornDartTrap extends Trap {
 		shape = CROSSHAIR;
 		
 		canBeHidden = false;
-		avoidsClosedSpaces = true;
+		avoidsHallways = true;
 	}
 
 	@Override

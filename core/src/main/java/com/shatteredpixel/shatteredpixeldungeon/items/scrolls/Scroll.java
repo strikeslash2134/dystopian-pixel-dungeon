@@ -148,9 +148,7 @@ public abstract class Scroll extends Item {
 		if (!isKnown()) image = ItemSpriteSheet.SCROLL_HOLDER;
 		anonymous = true;
 	}
-	public boolean isAnonymouse(){
-		return anonymous;
-	}
+	
 	
 	@Override
 	public void reset(){

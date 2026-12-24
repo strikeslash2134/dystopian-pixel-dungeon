@@ -27,8 +27,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TargetActTriggerBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
@@ -54,7 +54,7 @@ public class Endure extends ArmorAbility {
 		if (hero.buff(EndureTracker.class) != null){
 			hero.buff(EndureTracker.class).detach();
 		}
-		Buff.affect(hero, EndureTracker.class).addExtraTime(10f);
+		Buff.prolong(hero, EndureTracker.class, 12f);
 
 		Combo combo = hero.buff(Combo.class);
 		if (combo != null){
@@ -68,7 +68,7 @@ public class Endure extends ArmorAbility {
 		hero.spendAndNext(3f);
 	}
 
-	public static class EndureTracker extends TargetActTriggerBuff {
+	public static class EndureTracker extends FlavourBuff {
 
 		{
 			type = buffType.POSITIVE;
@@ -95,11 +95,6 @@ public class Endure extends ArmorAbility {
 		}
 
 		@Override
-		public String iconTextDisplay() {
-			return Integer.toString((int)visualcooldown());
-		}
-
-		@Override
 		public String desc() {
 			return Messages.get(this, "desc", damageBonus, hitsLeft);
 		}
@@ -119,9 +114,7 @@ public class Endure extends ArmorAbility {
 			return damage;
 		}
 
-		@Override
-		public void onTargetAct() {
-			super.onTargetAct();
+		public void endEnduring(){
 			if (!enduring){
 				return;
 			}

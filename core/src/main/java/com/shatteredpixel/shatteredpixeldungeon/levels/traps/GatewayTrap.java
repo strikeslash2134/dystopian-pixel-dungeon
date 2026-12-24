@@ -47,7 +47,7 @@ public class GatewayTrap extends Trap {
 		shape = CROSSHAIR;
 
 		disarmedByActivation = false;
-		avoidsClosedSpaces = true;
+		avoidsHallways = true;
 	}
 
 	private int telePos = -1;

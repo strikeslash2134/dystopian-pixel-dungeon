@@ -76,7 +76,7 @@ public abstract class ShieldBuff extends Buff {
 		if (target != null) target.needsShieldUpdate = true;
 	}
 
-	//doesn't add shield, but postpones it deteriorating
+	//doesn't add shield, but postpones it detereorating
 	public void delay( float value ){
 		spend(value);
 	}

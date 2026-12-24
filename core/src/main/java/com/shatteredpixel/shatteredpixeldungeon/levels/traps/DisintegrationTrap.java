@@ -46,7 +46,7 @@ public class DisintegrationTrap extends Trap {
 		shape = CROSSHAIR;
 		
 		canBeHidden = false;
-		avoidsClosedSpaces = true;
+		avoidsHallways = true;
 	}
 
 	@Override

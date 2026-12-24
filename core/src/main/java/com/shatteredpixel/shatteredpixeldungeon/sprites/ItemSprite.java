@@ -239,17 +239,17 @@ public class ItemSprite extends MovieClip {
 	}
 	
 	public ItemSprite view( int image, Glowing glowing ) {
-		//no need to call the texture method, we set the frame right after
-		texture = TextureCache.get( ItemSpriteSheet.getTex(image) );
-		frame( image );
-		glow( glowing );
 		if (this.emitter != null) this.emitter.killAndErase();
 		emitter = null;
+		frame( image );
+		glow( glowing );
 		return this;
 	}
 
 	public void frame( int image ){
-		frame( ItemSpriteSheet.getFrame(image));
+		frame( ItemSpriteSheet.film.get( image ));
+
+		float height = ItemSpriteSheet.film.height( image );
 		//adds extra raise to very short items, so they are visible
 		if (height < 8f){
 			perspectiveRaise =  (5 + 8 - height) / 16f;
@@ -299,7 +299,7 @@ public class ItemSprite extends MovieClip {
 				dirty = false;
 			}
 
-			NoosaScript script = NoosaScript.get();
+			NoosaScript script = script();
 
 			texture.bind();
 
@@ -385,10 +385,7 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public static int pick( int index, int x, int y ) {
-		SmartTexture tx = TextureCache.get(ItemSpriteSheet.getTex(index));
-		if (index >= ItemSpriteSheet.CUSTOM_THRESHOLD){
-			index -= ItemSpriteSheet.CUSTOM_THRESHOLD;
-		}
+		SmartTexture tx = TextureCache.get( Assets.Sprites.ITEMS );
 		int rows = tx.width / SIZE;
 		int row = index / rows;
 		int col = index % rows;

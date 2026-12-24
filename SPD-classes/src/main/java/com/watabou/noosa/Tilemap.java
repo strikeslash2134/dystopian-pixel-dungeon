@@ -216,7 +216,7 @@ public class Tilemap extends Visual {
 			updating.setEmpty();
 		}
 
-		NoosaScript script = NoosaScript.get();
+		NoosaScript script = script();
 
 		texture.bind();
 
@@ -229,6 +229,10 @@ public class Tilemap extends Visual {
 
 		script.drawQuadSet( buffer, size, 0 );
 
+	}
+	
+	protected NoosaScript script(){
+		return NoosaScriptNoLighting.get();
 	}
 
 	@Override

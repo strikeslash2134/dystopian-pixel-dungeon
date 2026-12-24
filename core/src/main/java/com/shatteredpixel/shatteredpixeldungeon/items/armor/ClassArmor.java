@@ -118,6 +118,9 @@ abstract public class ClassArmor extends Armor {
 			case CLERIC:
 				classArmor = new ClericArmor();
 				break;
+			case TIMETRAVELER:
+				classArmor = new WarriorArmor();
+				break;
 		}
 		
 		classArmor.level(armor.trueLevel());
@@ -336,7 +339,7 @@ abstract public class ClassArmor extends Armor {
 		public boolean act() {
 			if (Regeneration.regenOn()) {
 				float chargeGain = 100 / 500f; //500 turns to full charge
-				chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
+				chargeGain *= RingOfEnergy.armorChargeMultiplier(target);
 				charge += chargeGain;
 				updateQuickslot();
 				if (charge > 100) {

@@ -83,6 +83,7 @@ public class NecromancerSprite extends MobSprite {
 		super.die();
 		if (summoningBones != null){
 			summoningBones.on = false;
+			summoningBones = null;
 		}
 	}
 
@@ -91,22 +92,26 @@ public class NecromancerSprite extends MobSprite {
 		super.kill();
 		if (summoningBones != null){
 			summoningBones.on = false;
+			summoningBones = null;
 		}
 	}
 
 	public void cancelSummoning(){
 		if (summoningBones != null){
 			summoningBones.on = false;
+			summoningBones = null;
 		}
 	}
 
 	public void finishSummoning(){
 		if (summoningBones != null) {
-			if (summoningBones.visible && summoningBones.on) {
+			if (summoningBones.visible) {
 				Sample.INSTANCE.play(Assets.Sounds.BONES);
 				summoningBones.burst(Speck.factory(Speck.RATTLE), 5);
+			} else {
+				summoningBones.on = false;
 			}
-			summoningBones.on = false;
+			summoningBones = null;
 		}
 		idle();
 	}

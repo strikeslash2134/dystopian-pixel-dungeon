@@ -46,7 +46,7 @@ public class GrimTrap extends Trap {
 		shape = LARGE_DOT;
 		
 		canBeHidden = false;
-		avoidsClosedSpaces = true;
+		avoidsHallways = true;
 	}
 
 	@Override

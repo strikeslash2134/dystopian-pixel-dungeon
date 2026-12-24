@@ -190,9 +190,9 @@ public class IOSPlatformSupport extends PlatformSupport {
 	/* FONT SUPPORT */
 
 	//custom pixel font, for use with Latin and Cyrillic languages
-	private static FreeTypeFontGenerator pixelFontGenerator;
-	//smooth font (droid sans / noto sans), for asian and arabic fonts
-	private static FreeTypeFontGenerator smoothFontGenerator;
+	private static FreeTypeFontGenerator basicFontGenerator;
+	//droid sans fallback, for asian fonts
+	private static FreeTypeFontGenerator asianFontGenerator;
 
 	@Override
 	public void setupFontGenerators(int pageSize, boolean systemfont) {
@@ -207,39 +207,34 @@ public class IOSPlatformSupport extends PlatformSupport {
 		fonts = new HashMap<>();
 
 		if (systemfont) {
-			pixelFontGenerator = smoothFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));
+			basicFontGenerator = asianFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));
 		} else {
-			pixelFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/pixel_font.ttf"));
-			smoothFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));
+			basicFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/pixel_font.ttf"));
+			asianFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));
 		}
 
-		fonts.put(pixelFontGenerator, new HashMap<>());
-		fonts.put(smoothFontGenerator, new HashMap<>());
+		fonts.put(basicFontGenerator, new HashMap<>());
+		fonts.put(asianFontGenerator, new HashMap<>());
 
 		packer = new PixmapPacker(pageSize, pageSize, Pixmap.Format.RGBA8888, 1, false);
 	}
 
-	private static Matcher smoothMatcher = Pattern.compile("\\p{InHangul_Syllables}|" +
+	private static final Matcher asianMatcher = Pattern.compile("\\p{InHangul_Syllables}|" +
 			"\\p{InCJK_Unified_Ideographs}|\\p{InCJK_Symbols_and_Punctuation}|\\p{InHalfwidth_and_Fullwidth_Forms}|" +
-			"\\p{InHiragana}|\\p{InKatakana}|\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
+			"\\p{InHiragana}|\\p{InKatakana}").matcher("");
 
 	@Override
 	protected FreeTypeFontGenerator getGeneratorForString( String input ){
-		if (smoothMatcher.reset(input).find()){
-			return smoothFontGenerator;
+		if (asianMatcher.reset(input).find()){
+			return asianFontGenerator;
 		} else {
-			return pixelFontGenerator;
+			return basicFontGenerator;
 		}
 	}
 
-	//splits on:
-	// newline for layout
-	// chinese/japanese for font choice
-	// '('/')' for font choice and layout in Arabic
-	// '_'/'**' for highlighting
+	//splits on newline (for layout), chinese/japanese (for font choice), and '_'/'**' (for highlighting)
 	private Pattern regularsplitter = Pattern.compile(
 			"(?<=\n)|(?=\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|" +
-					"(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|"+
 					"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
 					"(?<=\\p{InKatakana})|(?=\\p{InKatakana})|" +
 					"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +
@@ -248,7 +243,6 @@ public class IOSPlatformSupport extends PlatformSupport {
 	//additionally splits on spaces, so that each word can be laid out individually
 	private Pattern regularsplitterMultiline = Pattern.compile(
 			"(?<= )|(?= )|(?<=\n)|(?=\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|" +
-					"(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|"+
 					"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
 					"(?<=\\p{InKatakana})|(?=\\p{InKatakana})|" +
 					"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +

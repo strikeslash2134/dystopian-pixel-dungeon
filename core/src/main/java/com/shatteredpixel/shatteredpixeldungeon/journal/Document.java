@@ -131,10 +131,8 @@ public enum Document {
 
 	public boolean readPage( String page ) {
 		if (pagesStates.containsKey(page)){
-			if (pagesStates.get(page) != READ) {
-				pagesStates.put(page, READ);
-				Journal.saveNeeded = true;
-			}
+			pagesStates.put(page, READ);
+			Journal.saveNeeded = true;
 			Badges.validateCatalogBadges();
 			return true;
 		}
@@ -374,14 +372,6 @@ public enum Document {
 						doc.pagesStates.put(page, pagesBundle.getInt(page));
 					}
 				}
-			}
-		}
-	}
-
-	public static void unload(){
-		for (Document doc : values()) {
-			for (String page : doc.pagesStates.keySet()){
-				doc.pagesStates.put(page, NOT_FOUND);
 			}
 		}
 	}

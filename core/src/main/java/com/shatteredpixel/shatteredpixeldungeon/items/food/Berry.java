@@ -54,7 +54,8 @@ public class Berry extends Food {
 	}
 
 	@Override
-	protected void onEatFX(Hero hero) {
+	protected void satisfy(Hero hero) {
+		super.satisfy(hero);
 		SeedCounter counter = Buff.count(hero, SeedCounter.class, 1);
 		if (counter.count() >= 2){
 			Dungeon.level.drop(Generator.randomUsingDefaults(Generator.Category.SEED), hero.pos).sprite.drop();

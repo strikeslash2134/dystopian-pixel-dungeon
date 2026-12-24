@@ -42,7 +42,8 @@ public class MysteryMeat extends Food {
 	}
 	
 	@Override
-	protected void onEatFX(Hero hero) {
+	protected void satisfy(Hero hero) {
+		super.satisfy(hero);
 		effect(hero);
 	}
 
@@ -62,8 +63,7 @@ public class MysteryMeat extends Food {
 				break;
 			case 2:
 				GLog.w( Messages.get(MysteryMeat.class, "not_well") );
-				// harms the hero for ~40% of their max HP in poison
-				Buff.affect( hero, Poison.class ).set(4 + hero.lvl/2);
+				Buff.affect( hero, Poison.class ).set( hero.HT / 5 );
 				break;
 			case 3:
 				GLog.w( Messages.get(MysteryMeat.class, "stuffed") );

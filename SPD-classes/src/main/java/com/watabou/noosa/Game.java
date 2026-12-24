@@ -160,6 +160,7 @@ public class Game implements ApplicationListener {
 		}
 
 		NoosaScript.get().resetCamera();
+		NoosaScriptNoLighting.get().resetCamera();
 		Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
 		draw();

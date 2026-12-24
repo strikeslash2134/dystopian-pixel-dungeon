@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MeatPie;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Pasty;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.PhantomMeat;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -130,7 +131,6 @@ public class HornOfPlenty extends Artifact {
 		}
 
 		Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
-		Talent.onFoodEaten(hero, satietyPerCharge * chargesToUse, this);
 
 		Statistics.foodEaten++;
 
@@ -153,6 +153,8 @@ public class HornOfPlenty extends Artifact {
 		} else {
 			hero.spend(Food.TIME_TO_EAT);
 		}
+
+		Talent.onFoodEaten(hero, satietyPerCharge * chargesToUse, this);
 
 		Badges.validateFoodEaten();
 
@@ -279,7 +281,7 @@ public class HornOfPlenty extends Artifact {
 				//to a max of 1.5x max hunger value per hero level
 				//This means that a standard ration will be recovered in ~5.333 hero levels
 				float chargeGain = Hunger.STARVING * levelPortion * (0.25f + (0.125f*level()));
-				chargeGain *= rechargeSpeedMultiplier(target);
+				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
 
 				//each charge is equal to 1/5 the max hunger value
 				chargeGain /= Hunger.STARVING/5;

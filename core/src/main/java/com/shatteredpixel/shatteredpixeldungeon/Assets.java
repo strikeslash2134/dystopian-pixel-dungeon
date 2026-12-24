@@ -250,6 +250,7 @@ public class Assets {
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
+		public static final String TIMETRAVELER = "splashes/timetraveler.jpg";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -275,6 +276,7 @@ public class Assets {
 		public static final String HUNTRESS = "sprites/huntress.png";
 		public static final String DUELIST  = "sprites/duelist.png";
 		public static final String CLERIC   = "sprites/cleric.png";
+		public static final String TIMETRAVELER = "sprites/timetraveler.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";
@@ -346,19 +348,5 @@ public class Assets {
 		public static final String VAULT_TOKENS_DOOR= "sprites/vault_tokens_door.png";
 		public static final String VAULT_MIRROR     = "sprites/vault_mirror.png";
 		public static final String VAULT_BOSS_ELEMENTAL= "sprites/vault_boss_elemental.png";
-	}
-
-	public static class Custom {
-		public static final String ITEMS_CUSTOM = "custom/items_custom.png";
-		public static final String ITEM_ICONS_CUSTOM = "custom/item_icons_custom.png";
-		public static final String ICONS_CUSTOM = "custom/icons_custom.png";
-		public static final String BADGES_CUSTOM = "custom/badges_custom.png";
-		public static final String CHANGE_ICONS_CUSTOM = "custom/change_icons_custom.png";
-		public static final String TALENT_ICONS_CUSTOM = "custom/talent_icons_custom.png";
-		public static final String HERO_ICONS_CUSTOM = "custom/hero_icons_custom.png";
-		public static final String BUFFS_SMALL_CUSTOM  = "custom/buffs_custom.png";
-		public static final String BUFFS_LARGE_CUSTOM = "custom/large_buffs_custom.png";
-
-		public static final String CUSTOM_MESSAGES   = "messages/custom/custom";
 	}
 }

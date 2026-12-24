@@ -55,7 +55,9 @@ public class SupplyRation extends Food {
 	}
 
 	@Override
-	protected void onEatFX(Hero hero) {
+	protected void satisfy(Hero hero) {
+		super.satisfy(hero);
+
 		hero.HP = Math.min(hero.HP + 5, hero.HT);
 		hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, "5", FloatingText.HEALING );
 

@@ -190,7 +190,6 @@ public class InventoryPane extends Component {
 		}
 
 		crossB = Icons.TARGET.get();
-		crossB.hardlight(0xFFD400); //slightly golden yellow
 		crossB.visible = false;
 		add( crossB );
 
@@ -673,10 +672,6 @@ public class InventoryPane extends Component {
 		protected void onClick() {
 			super.onClick();
 			GameScene.cancel();
-			if (parent != null && !parent.visible ){
-				//show the inventory of it is hidden
-				GameScene.toggleInvPane();
-			}
 			lastBag = bag;
 			refresh();
 		}

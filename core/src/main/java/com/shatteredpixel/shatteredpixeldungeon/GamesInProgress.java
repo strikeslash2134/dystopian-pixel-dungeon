@@ -110,13 +110,7 @@ public class GamesInProgress {
 			
 			Info info;
 			try {
-				
-				Bundle bundle = FileUtils.bundleFromFile(gameFile(slot));
-
-				if (bundle.getInt( "version" ) < ShatteredPixelDungeon.v3_1_1) {
-					continue;
-				} else {
-
+				    Bundle bundle = FileUtils.bundleFromFile(gameFile(slot));
 					info = new Info();
 					info.slot = slot;
 					Dungeon.preview(info, bundle);
